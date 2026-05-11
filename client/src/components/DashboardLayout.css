@@ -1,0 +1,228 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--moon-deep);
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: var(--surface-glass);
+  border-right: 1px solid var(--surface-glow);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--duration-medium) var(--ease-moon);
+  z-index: 50;
+}
+
+.dashboard-sidebar.expanded {
+  width: 260px;
+}
+
+.dashboard-sidebar.collapsed {
+  width: 72px;
+}
+
+.sidebar-header {
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--surface-glow);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-toggle {
+  padding: var(--space-xs);
+  color: var(--moon-glow);
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-moon);
+}
+
+.sidebar-toggle:hover {
+  opacity: 1;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--moon-glow);
+  opacity: 0.6;
+  transition: all var(--duration-fast) var(--ease-moon);
+}
+
+.sidebar-nav-item:hover {
+  opacity: 1;
+  background: var(--surface-frost);
+}
+
+.sidebar-nav-item.active {
+  opacity: 1;
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glow);
+}
+
+.sidebar-nav-item.logout {
+  color: var(--danger-crimson);
+  opacity: 0.6;
+}
+
+.sidebar-nav-item.logout:hover {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  padding: var(--space-md);
+  border-top: 1px solid var(--surface-glow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Main Content */
+.dashboard-main {
+  flex: 1;
+  margin-left: 260px;
+  padding: var(--space-xl);
+  transition: margin-left var(--duration-medium) var(--ease-moon);
+}
+
+.dashboard-sidebar.collapsed + .dashboard-main {
+  margin-left: 72px;
+}
+
+/* Mobile Header */
+.dashboard-mobile-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--surface-glass);
+  border-bottom: 1px solid var(--surface-glow);
+  padding: 0 var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+}
+
+.mobile-menu-btn {
+  padding: var(--space-sm);
+  color: var(--moon-glow);
+}
+
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.mobile-user {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Mobile Menu */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.mobile-menu {
+  width: 280px;
+  height: 100%;
+  background: var(--moon-deep);
+  border-right: 1px solid var(--surface-glow);
+  padding: var(--space-lg);
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--surface-glow);
+  margin-bottom: var(--space-lg);
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mobile-menu-nav a,
+.mobile-menu-nav button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--moon-glow);
+  font-size: 1rem;
+  transition: background var(--duration-fast) var(--ease-moon);
+}
+
+.mobile-menu-nav a:hover,
+.mobile-menu-nav button:hover {
+  background: var(--surface-frost);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dashboard-sidebar {
+    display: none;
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+    padding-top: 80px;
+  }
+
+  .dashboard-mobile-header {
+    display: flex;
+  }
+}
