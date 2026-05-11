@@ -1,0 +1,191 @@
+.technician-dashboard {
+  padding: var(--space-lg);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-xs);
+}
+
+.dashboard-header p {
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.jobs-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+}
+
+.completed-count {
+  color: var(--success-mint);
+}
+
+/* Wallet Card */
+.wallet-card {
+  background: linear-gradient(135deg, rgba(107, 158, 122, 0.2), rgba(74, 124, 124, 0.2));
+  border: 1px solid var(--success-mint);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.wallet-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  opacity: 0.8;
+}
+
+.wallet-balance {
+  margin-bottom: var(--space-lg);
+}
+
+.balance-label {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-xs);
+}
+
+.balance-amount {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--success-mint);
+}
+
+.wallet-details {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.wallet-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 0.9rem;
+}
+
+.wallet-item.pending span:last-child {
+  color: var(--warning-amber);
+}
+
+/* Jobs Section */
+.jobs-section h2 {
+  font-size: 1rem;
+  margin-bottom: var(--space-lg);
+}
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.job-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glow);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.job-card.completed {
+  opacity: 0.6;
+}
+
+.job-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin-bottom: var(--space-sm);
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.job-header h3 {
+  font-size: 1.1rem;
+}
+
+.job-address {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: var(--space-md);
+}
+
+.job-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.job-service {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-frost);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.job-amount {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--success-mint);
+}
+
+.job-actions {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--surface-glow);
+}
+
+.job-actions .btn {
+  width: 100%;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-badge.success { background: var(--success-mint); color: var(--moon-deep); }
+.status-badge.info { background: var(--info-sky); color: white; }
+.status-badge.warning { background: var(--warning-amber); color: var(--moon-deep); }
+.status-badge.danger { background: var(--danger-crimson); color: white; }
+
+@media (max-width: 640px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+}
